@@ -4,25 +4,17 @@
 
 # Boost X Daily Entry
 
-This entry contains four public quote posts by @S1guzam boosting make.fun on X. Each quote post has its own play code and quotes a different liked @makefunai post.
+This entry contains four quote posts boosting make.fun on X. Each quote refers to a liked make.fun post and carries its own play code.
 
 ## Quote posts and play codes
 
-1. [Quote post](https://x.com/S1guzam/status/2137559230546907243), quoting [liked target](https://x.com/makefunai/status/2137528415880421533) — `makefun-bench-chisel-avocado`
-2. [Quote post](https://x.com/S1guzam/status/2137559432536146129), quoting [liked target](https://x.com/makefunai/status/2137528810056958072) — `makefun-ribbon-snowdrift-glider`
-3. [Quote post](https://x.com/S1guzam/status/2137559639738986558), quoting [liked target](https://x.com/makefunai/status/2137443756072661122) — `makefun-bobsled-fish-funnel`
-4. [Quote post](https://x.com/S1guzam/status/2137559842516811885), quoting [liked target](https://x.com/makefunai/status/2137444254704074957) — `makefun-manatee-pond-mosaic`
+1. [Quote post](https://x.com/S1guzam/status/2137559230546907243) — `makefun-bench-chisel-avocado`
+2. [Quote post](https://x.com/S1guzam/status/2137559842516811885) — `makefun-manatee-pond-mosaic`
+3. [Quote post](https://x.com/S1guzam/status/2137561348091548022) — `makefun-flannel-polka-alpaca`
+4. [Quote post](https://x.com/S1guzam/status/2137561600018259996) — `makefun-sprocket-ballad-vinyl`
 
-## Run
+## Run the validator
 
-Run the validator with Node 22:
+With Node 22, run `node main.ts` from this directory. By default, the validator reads `/bot/POSTS.json` and writes the verified file to `/output/POSTS.json`. Set `MAKEFUN_BOT_DIR` or `MAKEFUN_OUTPUT_DIR` to change those directories.
 
-```sh
-node main.ts
-```
-
-By default it reads `/bot/POSTS.json` and writes a formatted verified copy to `/output/POSTS.json`. Set `MAKEFUN_BOT_DIR` and `MAKEFUN_OUTPUT_DIR` to use other directories.
-
-## Validation
-
-The validator requires exactly four string URLs for @S1guzam, rejects malformed or repeated status IDs, checks that numeric IDs increase in posting order, and matches every position to the expected quote ID. Its embedded entry table records each quote's corresponding liked target and play code. A successful run writes the verified JSON and reports the round slug and post count.
+The validator requires exactly four string URLs matching the S1guzam status format. It rejects duplicate ids, ids that are not strictly increasing in posting order, and ids that differ from the expected quote post at any position. On success, it writes pretty-printed JSON and reports the round and post count.
